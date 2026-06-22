@@ -40,7 +40,7 @@ html, body {
   overflow: hidden;
 }
 
-#gameCanvas {
+#game-container canvas {
   display: block;
   max-width: 100%;
   max-height: 100%;
@@ -199,7 +199,7 @@ html, body {
    HIGH CONTRAST MODE
    =================================================== */
 
-.high-contrast #gameCanvas {
+.high-contrast #game-container canvas {
   filter: contrast(1.4) saturate(1.2);
 }
 

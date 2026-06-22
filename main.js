@@ -1700,11 +1700,20 @@ function getCanvasSize() {
   return { width: Math.floor(w), height: Math.floor(h) };
 }
 
+// Detect WebGL support safely (works on file:// and http://)
+const _hasWebGL = (function () {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext &&
+      (c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch { return false; }
+}());
+
 const config = {
-  type: Phaser.AUTO,
+  type: _hasWebGL ? Phaser.WEBGL : Phaser.CANVAS,
   width:  GAME_W,
   height: GAME_H,
-  canvas: document.getElementById('gameCanvas'),
+  parent: 'game-container',   // let Phaser create its own canvas inside this div
   backgroundColor: '#0a0a1a',
   scale: {
     mode: Phaser.Scale.FIT,
