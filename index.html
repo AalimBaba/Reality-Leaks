@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a1a" />
+  <meta name="description" content="Reality Leak – A dimension-shifting platformer. Phase between 4 realities to survive." />
+  <title>REALITY LEAK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Mobile HUD overlay -->
+    <div id="hud-overlay">
+      <div id="hud-left">
+        <div id="hud-reality">
+          <span id="reality-label">REALITY</span>
+          <span id="reality-name">PRIME</span>
+        </div>
+      </div>
+      <div id="hud-right">
+        <div id="hud-level">LVL <span id="level-num">1</span></div>
+        <div id="hud-deaths">☠ <span id="death-num">0</span></div>
+        <div id="hud-timer"><span id="timer-val">0.0</span>s</div>
+      </div>
+    </div>
+
+    <!-- Mobile touch controls -->
+    <div id="touch-controls">
+      <div id="touch-left-side">
+        <button class="touch-btn" id="btn-left" aria-label="Move Left">◀</button>
+        <button class="touch-btn" id="btn-right" aria-label="Move Right">▶</button>
+      </div>
+      <div id="touch-right-side">
+        <button class="touch-btn touch-btn-reality" id="btn-reality" aria-label="Switch Reality">⟳</button>
+        <button class="touch-btn touch-btn-jump" id="btn-jump" aria-label="Jump">▲</button>
+      </div>
+    </div>
+
+    <!-- Screens (handled in JS but structure here for accessibility) -->
+    <div id="screen-overlay" aria-live="polite"></div>
+  </div>
+
+  <!-- Phaser 3 via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.60.0/phaser.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
